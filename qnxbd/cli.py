@@ -152,8 +152,9 @@ def cmd_scan(args) -> int:
         text = render_sarif(tree, diagnostics)
     else:
         colour = args.color == "always" or (args.color == "auto" and sys.stdout.isatty())
+        label = args.path if str(args.path) not in (".", "") else "."
         text = render_text(tree, diagnostics, root, colour=colour,
-                           show_hints=not args.no_hints)
+                           show_hints=not args.no_hints, label=label)
     if args.output:
         Path(args.output).write_text(text + "\n", encoding="utf-8")
         print(f"{PROG}: wrote {args.output}")

@@ -107,12 +107,13 @@ SEVERITY_LABEL = {"error": "error", "warning": "warn ", "info": "info "}
 
 
 def render_text(tree: Tree, diagnostics: Sequence[Diagnostic], root: Path,
-                colour: bool = False, show_hints: bool = True) -> str:
+                colour: bool = False, show_hints: bool = True,
+                label: Optional[str] = None) -> str:
     p = Palette(colour)
     info = summary(diagnostics, tree)
     lines: List[str] = []
     lines.append(p.bold(f"qnxbd {__version__}") + p.dim("  QNX buildfile doctor"))
-    lines.append(p.dim(f"scanning {root}"))
+    lines.append(p.dim(f"scanning {label or root}"))
     lines.append(
         f"{info['projects']} projects · {info['modules']} variant modules · "
         f"{info['variants']} variants")
@@ -423,9 +424,11 @@ footer {{ color: #55677a; font-size: 11.5px; margin-top: 40px; border-top: 1px s
   <div class="brand">
     <svg class="logo" viewBox="0 0 64 64" fill="none">
       <rect x="3" y="3" width="58" height="58" rx="14" stroke="#4fc3f7" stroke-width="2.5"/>
-      <path d="M18 44V20h9a8 8 0 0 1 0 16h-9" stroke="#4fc3f7" stroke-width="3" stroke-linecap="round"/>
-      <path d="M31 36l9 9" stroke="#ffb454" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="46" cy="24" r="3.5" fill="#ffb454"/>
+      <path d="M21 16v32" stroke="#4fc3f7" stroke-width="3" stroke-linecap="round"/>
+      <path d="M21 24h13M21 34h13M21 44h13" stroke="#8ba0b6" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="38" cy="24" r="3.4" fill="#ffb454"/>
+      <circle cx="38" cy="34" r="3.4" fill="#8ba0b6"/>
+      <circle cx="38" cy="44" r="3.4" fill="#8ba0b6"/>
     </svg>
     <div>
       <h1>qnxbd <span>report</span></h1>
