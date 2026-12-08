@@ -1,0 +1,2 @@
+usage: health_monitor [-h]
+  Supervise agent_telemetry and restart it when samples stop.

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qnxbd"
+version = "1.0.0"
+description = "Audit QNX SDP 8.0 recursive Makefile trees from your host machine"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Minsang Kang" }]
+keywords = ["qnx", "rtos", "makefile", "build", "static-analysis", "devtools"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Build Tools",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+qnxbd = "qnxbd.cli:main"
+
+[project.urls]
+Documentation = "https://github.com/minsang0313/qnxbd#readme"
+Source = "https://github.com/minsang0313/qnxbd"
+
+[tool.setuptools]
+packages = ["qnxbd"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

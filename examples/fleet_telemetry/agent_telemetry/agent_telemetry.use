@@ -1,0 +1,4 @@
+usage: agent_telemetry [-h]
+  Publish sensor samples from sensor_bus to the vehicle bus.
+  Options:
+    -h   print this message
